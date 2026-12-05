@@ -91,7 +91,7 @@ S3_KEY=prepared/listings.csv
 
 Команда запуска:
 
-docker compose up --build --exit-code-from train
+docker compose up --build --exit-code-from train train
 
 При запуске контейнера данные загружаются из S3, модель обучается и сохраняется в volume model_data.
 
@@ -101,3 +101,44 @@ docker compose up --build --exit-code-from train
 - R2: 0.2214
 
 Если контейнер успешно завершает работу с кодом 0, значит обучение прошло успешно.
+
+## Docker API
+
+Код API находится в api.py. Для сборки образа используется Dockerfile.api.
+
+Для запуска всего проекта нужно выполнить:
+
+docker compose up --build
+
+Сначала запускается контейнер train, который обучает и сохраняет модель. После успешного завершения обучения запускается контейнер api. Оба контейнера используют общий volume model_data.
+
+Для проверки API нужно перейти по адресу: http://localhost:8000/docs.  Выбрать POST /predict, нажать Try it out и передать данные в формате JSON.
+
+Пример запроса:
+
+```json
+{
+    "latitude": 51.5111,
+    "longitude": -0.19825,
+    "accommodates": 2,
+    "bathrooms": 1,
+    "bedrooms": 1,
+    "beds": 1,
+    "minimum_nights": 4,
+    "neighbourhood_cleansed": "Kensington and Chelsea",
+    "property_type": "Entire rental unit",
+    "room_type": "Entire home/apt"
+}
+```
+
+Полученный ответ:
+
+```json
+{
+    "price": 223.23
+}
+```
+
+Для остановки контейнеров:
+
+docker compose down
