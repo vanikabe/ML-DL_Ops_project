@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project files
+secretkeys.py
+.env
+data/
+models/
+*.pkl
+*.joblib
