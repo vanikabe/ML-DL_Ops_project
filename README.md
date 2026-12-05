@@ -70,3 +70,9 @@ pip install boto3 pandas python-dotenv
 - MAE: 92.50
 - RMSE: 350.32
 - R2: 0.2207
+
+## Pipeline
+
+В файле 02_pipeline.ipynb предобработка данных и модель были объединены в единый Pipeline. Для обработки признаков использовался ColumnTransformer.
+
+Обученный Pipeline сохраняется в models/model.pkl с помощью pickle, после загрузки модели предсказания совпадают с исходными.
