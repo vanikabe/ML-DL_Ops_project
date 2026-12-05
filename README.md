@@ -76,3 +76,28 @@ pip install boto3 pandas python-dotenv
 В файле 02_pipeline.ipynb предобработка данных и модель были объединены в единый Pipeline. Для обработки признаков использовался ColumnTransformer.
 
 Обученный Pipeline сохраняется в models/model.pkl с помощью pickle, после загрузки модели предсказания совпадают с исходными.
+
+## Docker Batch
+
+Код обучения модели находится в train.py.
+
+Для сборки образа используется Dockerfile.train, а для запуска контейнера compose.yaml.
+
+В файл .env нужно добавить:
+
+S3_ENDPOINT_URL=https://storage.yandexcloud.net
+S3_BUCKET=mlops26-course-bucket
+S3_KEY=prepared/listings.csv
+
+Команда запуска:
+
+docker compose up --build --exit-code-from train
+
+При запуске контейнера данные загружаются из S3, модель обучается и сохраняется в volume model_data.
+
+Метрики модели:
+- MAE: 92.21
+- RMSE: 350.17
+- R2: 0.2214
+
+Если контейнер успешно завершает работу с кодом 0, значит обучение прошло успешно.
