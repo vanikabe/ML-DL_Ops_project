@@ -3,3 +3,5 @@ numpy==1.26.4
 scikit-learn==1.6.1
 boto3==1.44.19
 python-dotenv==1.2.4
+fastapi
+uvicorn
