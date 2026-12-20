@@ -229,3 +229,8 @@ data/
 models/
 *.pkl
 *.joblib
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db*
