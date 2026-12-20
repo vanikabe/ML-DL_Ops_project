@@ -175,3 +175,11 @@ pip install -r requirements-dz2.txt
 pytest -v
 
 Все 5 тестов прошли успешно.
+
+## GitHub Actions
+
+Для автоматического тестирования используется GitHub Actions.
+
+Workflow находится в .github/workflows/tests.yml.
+
+При push и pull request устанавливаются необходимые библиотеки и запускаются тесты.
